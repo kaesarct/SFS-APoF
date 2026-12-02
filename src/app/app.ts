@@ -5,7 +5,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { NavigationEnd, Router, RouterOutlet, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
 
-const SITE_URL = 'https://lgrdg-a4a32.web.app';
+const SITE_URL = 'https://nutellaindex.web.app';
 const LOCALE_PREFIX: Record<string, string> = { it: '', en: '/en' };
 const OG_LOCALE: Record<string, string> = { it: 'it_IT', en: 'en_GB' };
 const OG_LOCALE_ALT: Record<string, string> = { it: 'en_GB', en: 'it_IT' };

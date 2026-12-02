@@ -1,6 +1,6 @@
 # Nota per il DPO: punti GDPR aperti sul sito "Indice Nutella"
 
-Data: 23/11/2026 · Classificazione: Interno · Sito: https://lgrdg-a4a32.web.app (Firebase, piano gratuito Spark)
+Data: 23/11/2026 · Classificazione: Interno · Sito: https://nutellaindex.web.app (Firebase, piano gratuito Spark)
 
 Questa nota riassume i punti emersi dall'audit tecnico che richiedono una valutazione e una decisione del DPO.
 Nessuna delle modifiche descritte qui sotto è stata applicata al sito: restano in attesa di indicazioni.
