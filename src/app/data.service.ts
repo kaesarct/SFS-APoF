@@ -2,7 +2,7 @@ import { Injectable, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformServer } from '@angular/common';
 import { Firestore, collection, doc, getDoc, getDocs, writeBatch, deleteDoc, setDoc, addDoc, query, where } from '@angular/fire/firestore';
 import { FALLBACK_ITALY_REFERENCE, ItalyReference, euroPer100g, findItalyReference, latestGdp, minutesPer100g } from './shared/nutella-math';
-import { LeaderboardEntry, buildLeaderboard, cleanUsername } from './shared/leaderboard';
+import { LeaderboardEntry, buildLeaderboard, cleanUsername, usernameKey, validateMergeUsernames } from './shared/leaderboard';
 
 export interface Rilevazione {
   id?: string;
@@ -394,6 +394,48 @@ export class DataService {
     await setDoc(doc(this.firestore, 'stats', 'leaderboard'), { entries, updated_at: new Date().toISOString() });
     this.leaderboardCache = null;
     return entries.length;
+  }
+
+  /**
+   * Admin only: renames all measurements matching `sourceName` (case/space-insensitive) to `targetName`
+   * and rebuilds `stats/leaderboard` in one pass.
+   */
+  async mergeUsernames(sourceName: string, targetName: string): Promise<{ updated: number; people: number }> {
+    const validated = validateMergeUsernames(sourceName, targetName);
+    if ('error' in validated) throw new Error(validated.error);
+
+    const { sourceKey, targetName: cleanTarget } = validated;
+    const snap = await getDocs(collection(this.firestore, 'measurements'));
+    const matchingIds: string[] = [];
+    const updatedNames: unknown[] = [];
+
+    for (const d of snap.docs) {
+      const rawName = d.data()['nome_utente'];
+      if (usernameKey(rawName) === sourceKey) {
+        matchingIds.push(d.id);
+        updatedNames.push(cleanTarget);
+      } else {
+        updatedNames.push(rawName);
+      }
+    }
+
+    if (matchingIds.length === 0) {
+      throw new Error(`Nessuna rilevazione trovata per "${sourceName}".`);
+    }
+
+    for (let i = 0; i < matchingIds.length; i += 400) {
+      const batch = writeBatch(this.firestore);
+      matchingIds.slice(i, i + 400).forEach(id =>
+        batch.update(doc(this.firestore, 'measurements', id), { nome_utente: cleanTarget })
+      );
+      await batch.commit();
+    }
+
+    const entries = buildLeaderboard(updatedNames);
+    await setDoc(doc(this.firestore, 'stats', 'leaderboard'), { entries, updated_at: new Date().toISOString() });
+    this.rilevazioniCache = null;
+    this.leaderboardCache = null;
+    return { updated: matchingIds.length, people: entries.length };
   }
 
   private async syncLeaderboard(): Promise<void> {

@@ -1,6 +1,7 @@
 import { Component, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DataService, Rilevazione, PaeseConfig, Submission } from '../data.service';
+import { LeaderboardEntry, buildLeaderboard, usernameKey } from '../shared/leaderboard';
 import { Auth, signOut, user, updatePassword } from '@angular/fire/auth';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -49,6 +50,11 @@ export class Admin {
   submissionsFiltered: Submission[] = [];
   submissionsSearch = '';
 
+  // Unisci nomi (Classifica)
+  contributorNames: LeaderboardEntry[] = [];
+  mergeSource = '';
+  mergeTarget = '';
+
   ngOnInit() {
     this.loadRilevazioni();
     this.loadPaesiConfig();
@@ -70,6 +76,8 @@ export class Admin {
     try {
       this.rilevazioni = await this.dataService.getRilevazioni();
       this.rilevazioni.sort((a, b) => (b.data_video || '').localeCompare(a.data_video || ''));
+      this.contributorNames = buildLeaderboard(this.rilevazioni.map(r => r.nome_utente))
+        .sort((a, b) => a.username.localeCompare(b.username, 'it', { sensitivity: 'base' }));
       this.filterRilevazioni();
     } catch (e: any) {
       this.error = 'Errore caricamento rilevazioni: ' + e.message;
@@ -165,6 +173,47 @@ export class Admin {
       this.message = `Classifica aggiornata: ${people} persone.`;
     } catch (e: any) {
       this.error = 'Errore aggiornamento classifica: ' + e.message;
+    } finally {
+      this.uploading = false;
+      this.cd.detectChanges();
+    }
+  }
+
+  get mergeSourceCount(): number {
+    return this.contributorNames.find(c => c.username === this.mergeSource)?.count ?? 0;
+  }
+
+  get mergeTargetCount(): number {
+    return this.contributorNames.find(c => c.username === this.mergeTarget)?.count ?? 0;
+  }
+
+  get canMergeUsernames(): boolean {
+    const s = usernameKey(this.mergeSource);
+    const t = usernameKey(this.mergeTarget);
+    return !!s && !!t && s !== t;
+  }
+
+  swapMergeNames() {
+    [this.mergeSource, this.mergeTarget] = [this.mergeTarget, this.mergeSource];
+  }
+
+  async onMergeUsernames() {
+    if (!this.canMergeUsernames) return;
+    const count = this.mergeSourceCount;
+    if (!confirm(`Unire "${this.mergeSource}" (${count} rilevazioni) in "${this.mergeTarget}"? Tutte le rilevazioni di "${this.mergeSource}" verranno rinominate in "${this.mergeTarget}".`)) {
+      return;
+    }
+    this.uploading = true;
+    this.message = '';
+    this.error = '';
+    try {
+      const { updated, people } = await this.dataService.mergeUsernames(this.mergeSource, this.mergeTarget);
+      this.message = `Uniti "${this.mergeSource}" → "${this.mergeTarget}": ${updated} rilevazioni aggiornate. Classifica aggiornata (${people} persone).`;
+      this.mergeSource = '';
+      this.mergeTarget = '';
+      await this.loadRilevazioni();
+    } catch (e: any) {
+      this.error = 'Errore unione nomi: ' + e.message;
     } finally {
       this.uploading = false;
       this.cd.detectChanges();

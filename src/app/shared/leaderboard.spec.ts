@@ -1,4 +1,4 @@
-import { buildLeaderboard, cleanUsername, usernameKey } from './leaderboard';
+import { buildLeaderboard, cleanUsername, findMatchingUsernameIds, usernameKey, validateMergeUsernames } from './leaderboard';
 
 describe('leaderboard', () => {
   it('groups spellings that differ only in case and spacing', () => {
@@ -42,5 +42,24 @@ describe('leaderboard', () => {
 
   it('returns an empty board when nobody signed a reading', () => {
     expect(buildLeaderboard([])).toEqual([]);
+  });
+
+  it('finds all record ids matching a source username regardless of case and spacing', () => {
+    const ids = findMatchingUsernameIds([
+      { id: '1', nome_utente: 'Mario Rossi' },
+      { id: '2', nome_utente: '  mario  rossi ' },
+      { id: '3', nome_utente: 'Luigi' },
+      { id: undefined, nome_utente: 'MARIO ROSSI' }
+    ], 'mario rossi');
+    expect(ids).toEqual(['1', '2']);
+  });
+
+  it('validates merge requests and rejects empty or identical names', () => {
+    expect(validateMergeUsernames('', 'Mario')).toEqual({ error: 'Seleziona entrambi i nomi da unire.' });
+    expect(validateMergeUsernames('Mario', '  mario ')).toEqual({ error: 'I due nomi selezionati coincidono già.' });
+    expect(validateMergeUsernames('  @mario ', 'Mario  Rossi')).toEqual({
+      sourceKey: '@mario',
+      targetName: 'Mario Rossi'
+    });
   });
 });

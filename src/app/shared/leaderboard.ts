@@ -51,3 +51,36 @@ export function buildLeaderboard(usernames: unknown[]): LeaderboardEntry[] {
     return { rank, ...row };
   });
 }
+
+/**
+ * Returns the IDs of records whose username matches `sourceName` (case/space-insensitive).
+ */
+export function findMatchingUsernameIds(
+  records: { id?: string; nome_utente?: unknown }[],
+  sourceName: string
+): string[] {
+  const key = usernameKey(sourceName);
+  if (!key) return [];
+  return records
+    .filter(r => !!r.id && usernameKey(r.nome_utente) === key)
+    .map(r => r.id!);
+}
+
+/**
+ * Validates a username merge request. Returns normalized `{ sourceKey, targetName }` or an error message.
+ */
+export function validateMergeUsernames(
+  sourceRaw: string,
+  targetRaw: string
+): { sourceKey: string; targetName: string } | { error: string } {
+  const sourceKey = usernameKey(sourceRaw);
+  const targetName = cleanUsername(targetRaw);
+  const targetKey = targetName.toLowerCase();
+  if (!sourceKey || !targetKey) {
+    return { error: 'Seleziona entrambi i nomi da unire.' };
+  }
+  if (sourceKey === targetKey) {
+    return { error: 'I due nomi selezionati coincidono già.' };
+  }
+  return { sourceKey, targetName };
+}

@@ -106,6 +106,79 @@
       </div>
     </div>
 
+    <!-- ===== SEZIONE UNISCI NOMI (CLASSIFICA) ===== -->
+    <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-100 mb-8">
+      <div class="mb-5">
+        <h2 class="text-xl font-semibold text-gray-800">Unisci nomi (Classifica)</h2>
+        <p class="text-sm text-gray-500 mt-1">
+          Sposta tutte le rilevazioni di un nome duplicato su un altro nome e aggiorna automaticamente la classifica.
+        </p>
+      </div>
+
+      <div *ngIf="loadingRilevazioni" class="py-4 text-sm text-gray-400">
+        Caricamento nomi dalle rilevazioni...
+      </div>
+
+      <div *ngIf="!loadingRilevazioni && contributorNames.length < 2" class="py-4 text-sm text-gray-400">
+        Servono almeno due nomi diversi nelle rilevazioni per eseguire un'unione.
+      </div>
+
+      <div *ngIf="!loadingRilevazioni && contributorNames.length >= 2" class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-3 items-end">
+          <div>
+            <label for="merge-source" class="block text-xs font-medium text-gray-600 mb-1">
+              Nome da unire (verrà sostituito)
+            </label>
+            <select id="merge-source" [(ngModel)]="mergeSource" [disabled]="uploading"
+              class="w-full rounded-md border-gray-300 shadow-sm p-2.5 border text-sm bg-white">
+              <option value="">Seleziona nome da sostituire...</option>
+              <option *ngFor="let c of contributorNames" [value]="c.username">
+                {{ c.username }} ({{ c.count }})
+              </option>
+            </select>
+          </div>
+
+          <button type="button" (click)="swapMergeNames()" [disabled]="uploading || (!mergeSource && !mergeTarget)"
+            title="Inverti i due nomi"
+            class="px-3 py-2.5 rounded-md border border-gray-300 bg-gray-50 hover:bg-gray-100 text-gray-700 text-sm font-medium disabled:opacity-40 transition-colors">
+            ⇄
+          </button>
+
+          <div>
+            <label for="merge-target" class="block text-xs font-medium text-gray-600 mb-1">
+              Nome finale (verrà mantenuto)
+            </label>
+            <select id="merge-target" [(ngModel)]="mergeTarget" [disabled]="uploading"
+              class="w-full rounded-md border-gray-300 shadow-sm p-2.5 border text-sm bg-white">
+              <option value="">Seleziona nome finale...</option>
+              <option *ngFor="let c of contributorNames" [value]="c.username">
+                {{ c.username }} ({{ c.count }})
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div *ngIf="mergeSource && mergeTarget && !canMergeUsernames"
+          class="p-3 bg-amber-50 border border-amber-200 rounded-lg text-sm text-amber-800">
+          Seleziona due nomi diversi.
+        </div>
+
+        <div *ngIf="canMergeUsernames"
+          class="p-3 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-900">
+          Verranno spostate <strong>{{ mergeSourceCount }}</strong> rilevazioni da
+          <strong>{{ mergeSource }}</strong> a <strong>{{ mergeTarget }}</strong>
+          (totale previsto per <strong>{{ mergeTarget }}</strong>: <strong>{{ mergeSourceCount + mergeTargetCount }}</strong>).
+        </div>
+
+        <div class="flex justify-end">
+          <button type="button" (click)="onMergeUsernames()" [disabled]="uploading || !canMergeUsernames"
+            class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-md shadow-sm disabled:opacity-50 transition-colors">
+            {{ uploading ? 'Unione in corso...' : 'Unisci nomi' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
   </div>
     <!-- ===== SEZIONE RILEVAZIONI ===== -->
     <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-100 mb-8">
