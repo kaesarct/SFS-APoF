@@ -40,6 +40,16 @@ export const routes: Routes = [
     data: { description: $localize`:@@route.submit.description:Hai trovato la Nutella all'estero? Invia prezzo, peso e città: dopo la verifica la rilevazione entra nell'Indice Nutella.` }
   },
   {
+    path: 'leaderboard',
+    loadComponent: () => import('./leaderboard/leaderboard').then(m => m.Leaderboard),
+    title: $localize`:@@route.leaderboard.title:Classifica dei contributori · Indice Nutella`,
+    // Lists usernames: kept out of search results (also via X-Robots-Tag in firebase.json and out of the sitemap).
+    data: {
+      description: $localize`:@@route.leaderboard.description:Le persone che hanno inviato più rilevazioni del prezzo della Nutella, ordinate per numero di rilevazioni approvate.`,
+      robots: NOINDEX
+    }
+  },
+  {
     path: 'login',
     loadComponent: () => import('./login/login').then(m => m.Login),
     title: $localize`:@@route.login.title:Area amministratore · Indice Nutella`,

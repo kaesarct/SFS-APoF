@@ -4,6 +4,7 @@ import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { DataService } from '../data.service';
 import nutellaData from '../nutella-data.json';
 import { FALLBACK_ITALY_REFERENCE, euroPer100g, latestGdp, minutesPer100g } from '../shared/nutella-math';
+import { USERNAME_MAX_LENGTH } from '../shared/leaderboard';
 
 
 @Component({
@@ -25,6 +26,8 @@ export class DataSubmission implements OnInit {
 
   // Data loaded from Firestore
   countries: string[] = [];
+  usernameSuggestions: string[] = [];
+  protected readonly usernameMaxLength = USERNAME_MAX_LENGTH;
   private currencyMap = new Map<string, { currency: string; code: string; rate: number }>();
   private itaToEngMap = new Map<string, string>();
   private gdpData: any = nutellaData.gdp;
@@ -51,12 +54,15 @@ export class DataSubmission implements OnInit {
     price: [null as number | null, [Validators.required, Validators.min(0.01)]],
     weight: [null as number | null, [Validators.required, Validators.min(1)]],
     city: ['', Validators.required],
-    userName: [''],
+    userName: ['', Validators.maxLength(USERNAME_MAX_LENGTH)],
     gdprConsent: [false, Validators.requiredTrue]
   });
 
   async ngOnInit() {
     this.dataService.getItalyReference().then(ref => this.italyRef.set(ref));
+    this.dataService.getLeaderboard()
+      .then(entries => { this.usernameSuggestions = entries.map(e => e.username); this.cd.detectChanges(); })
+      .catch(e => console.error('link-submission: username suggestions unavailable', e));
     try {
       const remote = await this.dataService.getPaesiConfig();
       if (remote.length > 0) {

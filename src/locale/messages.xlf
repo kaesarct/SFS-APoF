@@ -37,53 +37,60 @@
           <context context-type="linenumber">9,10</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="nav.leaderboard" datatype="html">
+        <source>Classifica</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+          <context context-type="linenumber">10,11</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="nav.submit" datatype="html">
         <source>Invia Dati</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">11,12</context>
+          <context context-type="linenumber">12,13</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.languageSwitchLabel" datatype="html">
-        <source>Leggi questa pagina in inglese</source>
+        <source>EN: leggi questa pagina in inglese</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">12,13</context>
+          <context context-type="linenumber">13,14</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.languageSwitch" datatype="html">
         <source>EN</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">13,15</context>
+          <context context-type="linenumber">14,16</context>
         </context-group>
       </trans-unit>
       <trans-unit id="cookie.text" datatype="html">
         <source> 🍪 Questo sito utilizza cookie tecnici per il funzionamento e cookie analitici anonimi. Non raccogliamo dati personali senza consenso. <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;#&quot; class=&quot;underline text-blue-400 hover:text-blue-300 ml-1&quot;&gt;"/>Privacy Policy<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">26,30</context>
+          <context context-type="linenumber">27,31</context>
         </context-group>
       </trans-unit>
       <trans-unit id="cookie.decline" datatype="html">
         <source> Solo necessari </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">33,34</context>
+          <context context-type="linenumber">34,35</context>
         </context-group>
       </trans-unit>
       <trans-unit id="cookie.accept" datatype="html">
         <source> Accetta tutti </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">37,38</context>
+          <context context-type="linenumber">38,39</context>
         </context-group>
       </trans-unit>
       <trans-unit id="footer.disclaimer" datatype="html">
         <source>Nutella® è un marchio registrato di Ferrero S.p.A. Questo sito è un progetto statistico indipendente e non è in alcun modo affiliato, sponsorizzato o approvato da Ferrero S.p.A.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">44,46</context>
+          <context context-type="linenumber">45,47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="footer.credits" datatype="html">
@@ -92,14 +99,14 @@
           rel=&quot;noopener noreferrer&quot;&gt;"/>faro__c<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">46,51</context>
+          <context context-type="linenumber">47,52</context>
         </context-group>
       </trans-unit>
       <trans-unit id="footer.idea" datatype="html">
         <source>Idea originale di <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Nicolò Balini (Human Safari)<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">52,53</context>
+          <context context-type="linenumber">53,54</context>
         </context-group>
       </trans-unit>
       <trans-unit id="route.home.title" datatype="html">
@@ -172,25 +179,39 @@
           <context context-type="linenumber">40</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="route.leaderboard.title" datatype="html">
+        <source>Classifica dei contributori · Indice Nutella</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="route.leaderboard.description" datatype="html">
+        <source>Le persone che hanno inviato più rilevazioni del prezzo della Nutella, ordinate per numero di rilevazioni approvate.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">48</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="route.login.title" datatype="html">
         <source>Area amministratore · Indice Nutella</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.routes.ts</context>
-          <context context-type="linenumber">45</context>
+          <context context-type="linenumber">55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="route.admin.title" datatype="html">
         <source>Area amministratore · Indice Nutella</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.routes.ts</context>
-          <context context-type="linenumber">52</context>
+          <context context-type="linenumber">62</context>
         </context-group>
       </trans-unit>
       <trans-unit id="route.notFound.title" datatype="html">
         <source>Pagina non trovata · Indice Nutella</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.routes.ts</context>
-          <context context-type="linenumber">58</context>
+          <context context-type="linenumber">68</context>
         </context-group>
       </trans-unit>
       <trans-unit id="meta.siteName" datatype="html">
@@ -683,6 +704,83 @@
           <context context-type="linenumber">129</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="leaderboard.title" datatype="html">
+        <source>Classifica dei contributori</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/leaderboard/leaderboard.html</context>
+          <context context-type="linenumber">3,4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="leaderboard.subtitle" datatype="html">
+        <source> Chi ha inviato più rilevazioni approvate. Gli username scritti in modo diverso solo per maiuscole o spazi vengono contati insieme. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/leaderboard/leaderboard.html</context>
+          <context context-type="linenumber">5,8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="leaderboard.loading" datatype="html">
+        <source>Caricamento della classifica...</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/leaderboard/leaderboard.html</context>
+          <context context-type="linenumber">10,12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="leaderboard.error" datatype="html">
+        <source>Non è stato possibile caricare la classifica.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/leaderboard/leaderboard.html</context>
+          <context context-type="linenumber">14,15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="leaderboard.retry" datatype="html">
+        <source>Riprova</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/leaderboard/leaderboard.html</context>
+          <context context-type="linenumber">15,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="leaderboard.empty" datatype="html">
+        <source>Non ci sono ancora rilevazioni firmate con uno username.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/leaderboard/leaderboard.html</context>
+          <context context-type="linenumber">20,21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="leaderboard.emptyCta" datatype="html">
+        <source>Invia la prima rilevazione</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/leaderboard/leaderboard.html</context>
+          <context context-type="linenumber">21,24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="leaderboard.caption" datatype="html">
+        <source>Username ordinati per numero di rilevazioni</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/leaderboard/leaderboard.html</context>
+          <context context-type="linenumber">26,28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="leaderboard.col.rank" datatype="html">
+        <source>Posizione</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/leaderboard/leaderboard.html</context>
+          <context context-type="linenumber">29,30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="leaderboard.col.username" datatype="html">
+        <source>Username</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/leaderboard/leaderboard.html</context>
+          <context context-type="linenumber">30,31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="leaderboard.col.count" datatype="html">
+        <source>Rilevazioni</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/leaderboard/leaderboard.html</context>
+          <context context-type="linenumber">31,33</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="submit.title" datatype="html">
         <source>Invia una nuova rilevazione</source>
         <context-group purpose="location">
@@ -827,107 +925,114 @@
         <source>es. Mario Rossi, @tuonick — lascia vuoto per &apos;Community&apos;</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/link-submission/link-submission.html</context>
-          <context context-type="linenumber">115</context>
+          <context context-type="linenumber">116</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="submit.form.userNameHint" datatype="html">
+        <source>Usa sempre lo stesso username, così le tue rilevazioni vengono conteggiate correttamente in classifica.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/link-submission/link-submission.html</context>
+          <context context-type="linenumber">121,124</context>
         </context-group>
       </trans-unit>
       <trans-unit id="submit.preview.title" datatype="html">
         <source> 📊 Anteprima Nutella Index </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/link-submission/link-submission.html</context>
-          <context context-type="linenumber">129,131</context>
+          <context context-type="linenumber">134,136</context>
         </context-group>
       </trans-unit>
       <trans-unit id="submit.preview.details" datatype="html">
         <source> Costo 100g: <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ costo100g | number:&apos;1.2-2&apos; }}"/>€<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> • PIL pro capite: <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION_1" equiv-text="{{ valoreGdpEur | number:&apos;1.0-0&apos; }}"/>€<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/link-submission/link-submission.html</context>
-          <context context-type="linenumber">132,135</context>
+          <context context-type="linenumber">137,140</context>
         </context-group>
       </trans-unit>
       <trans-unit id="submit.preview.unit" datatype="html">
         <source>minuti di lavoro per 100g</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/link-submission/link-submission.html</context>
-          <context context-type="linenumber">138,140</context>
+          <context context-type="linenumber">143,145</context>
         </context-group>
       </trans-unit>
       <trans-unit id="submit.preview.italyReference" datatype="html">
         <source>Riferimento Italia: <x id="INTERPOLATION" equiv-text="{{ italyRef().minutesPer100g | number:&apos;1.2-2&apos; }}"/> minuti</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/link-submission/link-submission.html</context>
-          <context context-type="linenumber">140,141</context>
+          <context context-type="linenumber">145,146</context>
         </context-group>
       </trans-unit>
       <trans-unit id="submit.gdpr.title" datatype="html">
         <source>Informativa sulla privacy (art. 13 GDPR)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/link-submission/link-submission.html</context>
-          <context context-type="linenumber">169,171</context>
+          <context context-type="linenumber">174,176</context>
         </context-group>
       </trans-unit>
       <trans-unit id="submit.gdpr.text" datatype="html">
-        <source> I dati che invii (prezzo, città, paese) vengono raccolti esclusivamente per scopi statistici e di ricerca nell&apos;ambito del progetto Nutella Index. Non vengono ceduti a terzi né utilizzati per finalità commerciali. <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Selezionando questa casella acconsenti al trattamento dei dati.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></source>
+        <source> I dati che invii (prezzo, città, paese) vengono raccolti esclusivamente per scopi statistici e di ricerca nell&apos;ambito del progetto Nutella Index. Non vengono ceduti a terzi né utilizzati per finalità commerciali. Se indichi uno username, dopo l&apos;approvazione verrà mostrato pubblicamente nella classifica dei contributori, insieme al numero di rilevazioni inviate. <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Selezionando questa casella acconsenti al trattamento dei dati.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/link-submission/link-submission.html</context>
-          <context context-type="linenumber">172,176</context>
+          <context context-type="linenumber">177,183</context>
         </context-group>
       </trans-unit>
       <trans-unit id="submit.note.title" datatype="html">
         <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;"/>⚠️<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/> Nota Bene </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/link-submission/link-submission.html</context>
-          <context context-type="linenumber">186,188</context>
+          <context context-type="linenumber">193,195</context>
         </context-group>
       </trans-unit>
       <trans-unit id="submit.note.text" datatype="html">
         <source> Se hai una foto per supportare il tuo dato, inviala a <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>@_luiggio_<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> su <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;https://www.instagram.com/luiggio&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;
-              class=&quot;text-amber-600 hover:text-amber-800 underline font-semibold&quot;&gt;"/>Instagram<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> o <x id="START_LINK_1" equiv-text="&lt;a href=&quot;https://www.tiktok.com/@luiggio&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;
-              class=&quot;text-amber-600 hover:text-amber-800 underline font-semibold&quot;&gt;"/>TikTok<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></source>
+              class=&quot;text-amber-800 hover:text-amber-900 underline font-semibold&quot;&gt;"/>Instagram<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> o <x id="START_LINK_1" equiv-text="&lt;a href=&quot;https://www.tiktok.com/@luiggio&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;
+              class=&quot;text-amber-800 hover:text-amber-900 underline font-semibold&quot;&gt;"/>TikTok<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/link-submission/link-submission.html</context>
-          <context context-type="linenumber">189,195</context>
+          <context context-type="linenumber">196,202</context>
         </context-group>
       </trans-unit>
       <trans-unit id="submit.button.sending" datatype="html">
         <source>Invio in corso...</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/link-submission/link-submission.html</context>
-          <context context-type="linenumber">209</context>
+          <context context-type="linenumber">216</context>
         </context-group>
       </trans-unit>
       <trans-unit id="submit.button.send" datatype="html">
         <source>Invia Segnalazione</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/link-submission/link-submission.html</context>
-          <context context-type="linenumber">209,210</context>
+          <context context-type="linenumber">216,217</context>
         </context-group>
       </trans-unit>
       <trans-unit id="submit.form.currencyFallback" datatype="html">
         <source>valuta</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/link-submission/link-submission.ts</context>
-          <context context-type="linenumber">24</context>
+          <context context-type="linenumber">25</context>
         </context-group>
       </trans-unit>
       <trans-unit id="submit.error.invalidForm" datatype="html">
         <source>Compila tutti i campi richiesti e seleziona un paese valido.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/link-submission/link-submission.ts</context>
-          <context context-type="linenumber">155</context>
+          <context context-type="linenumber">161</context>
         </context-group>
       </trans-unit>
       <trans-unit id="submit.success" datatype="html">
         <source>Grazie! I tuoi dati sono stati inviati con successo.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/link-submission/link-submission.ts</context>
-          <context context-type="linenumber">185</context>
+          <context context-type="linenumber">191</context>
         </context-group>
       </trans-unit>
       <trans-unit id="submit.error.sendFailed" datatype="html">
         <source>Errore durante l&apos;invio. Riprova più tardi.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/link-submission/link-submission.ts</context>
-          <context context-type="linenumber">191</context>
+          <context context-type="linenumber">197</context>
         </context-group>
       </trans-unit>
       <trans-unit id="methodology.title" datatype="html">

@@ -1,7 +1,8 @@
 import { Injectable, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformServer } from '@angular/common';
-import { Firestore, collection, doc, getDocs, writeBatch, deleteDoc, setDoc, addDoc, query, where } from '@angular/fire/firestore';
+import { Firestore, collection, doc, getDoc, getDocs, writeBatch, deleteDoc, setDoc, addDoc, query, where } from '@angular/fire/firestore';
 import { FALLBACK_ITALY_REFERENCE, ItalyReference, euroPer100g, findItalyReference, latestGdp, minutesPer100g } from './shared/nutella-math';
+import { LeaderboardEntry, buildLeaderboard, cleanUsername } from './shared/leaderboard';
 
 export interface Rilevazione {
   id?: string;
@@ -179,11 +180,13 @@ export class DataService {
 
     await setDoc(doc(this.firestore, 'measurements', id), measureData);
     this.rilevazioniCache = null;
+    await this.syncLeaderboard();
   }
 
   async deleteRilevazione(id: string): Promise<void> {
     await deleteDoc(doc(this.firestore, 'measurements', id));
     this.rilevazioniCache = null;
+    await this.syncLeaderboard();
   }
 
   async updateRilevazioniCalculations(updates: { id: string, euro: number, min: number }[]): Promise<void> {
@@ -260,6 +263,7 @@ export class DataService {
       await batch.commit();
     }
     this.rilevazioniCache = null;
+    await this.syncLeaderboard();
     return `${ops.length} rilevazioni importate.`;
   }
 
@@ -360,9 +364,43 @@ export class DataService {
     await batch.commit();
 
     this.rilevazioniCache = null;
+    await this.syncLeaderboard();
   }
 
   async rejectSubmission(submissionId: string): Promise<void> {
     await deleteDoc(doc(this.firestore, 'submissions', submissionId));
+  }
+
+  // --- CLASSIFICA ---
+
+  private leaderboardCache: LeaderboardEntry[] | null = null;
+
+  /** Public: reads one precomputed document instead of downloading every measurement. */
+  async getLeaderboard(): Promise<LeaderboardEntry[]> {
+    if (this.isServer) return [];
+    if (this.leaderboardCache) return this.leaderboardCache;
+    const snap = await getDoc(doc(this.firestore, 'stats', 'leaderboard'));
+    const entries: unknown = snap.exists() ? snap.data()['entries'] : [];
+    this.leaderboardCache = (Array.isArray(entries) ? entries : [])
+      .filter(e => typeof e?.username === 'string' && Number.isInteger(e?.count) && Number.isInteger(e?.rank))
+      .map(e => ({ rank: e.rank, username: cleanUsername(e.username), count: e.count }));
+    return this.leaderboardCache;
+  }
+
+  /** Admin only (firestore.rules): recounts every measurement and replaces the precomputed document. */
+  async refreshLeaderboard(): Promise<number> {
+    const snap = await getDocs(collection(this.firestore, 'measurements'));
+    const entries = buildLeaderboard(snap.docs.map(d => d.data()['nome_utente']));
+    await setDoc(doc(this.firestore, 'stats', 'leaderboard'), { entries, updated_at: new Date().toISOString() });
+    this.leaderboardCache = null;
+    return entries.length;
+  }
+
+  private async syncLeaderboard(): Promise<void> {
+    try {
+      await this.refreshLeaderboard();
+    } catch (e: any) {
+      throw new Error(`Rilevazioni salvate, ma classifica non aggiornata (usa "Aggiorna classifica"): ${e.message}`);
+    }
   }
 }

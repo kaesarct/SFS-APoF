@@ -156,6 +156,21 @@ export class Admin {
     }
   }
 
+  async onRefreshLeaderboard() {
+    this.uploading = true;
+    this.message = '';
+    this.error = '';
+    try {
+      const people = await this.dataService.refreshLeaderboard();
+      this.message = `Classifica aggiornata: ${people} persone.`;
+    } catch (e: any) {
+      this.error = 'Errore aggiornamento classifica: ' + e.message;
+    } finally {
+      this.uploading = false;
+      this.cd.detectChanges();
+    }
+  }
+
   // --- PAESI CONFIG ---
 
   async loadPaesiConfig() {

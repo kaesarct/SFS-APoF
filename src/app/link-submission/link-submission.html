@@ -18,7 +18,7 @@
 
       <!-- ===== SEZIONE: DOVE ===== -->
       <div>
-        <h2 class="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3" i18n="@@submit.section.where">📍 Dove</h2>
+        <h2 class="text-xs font-semibold text-gray-600 uppercase tracking-widest mb-3" i18n="@@submit.section.where">📍 Dove</h2>
         <div class="grid grid-cols-2 gap-4">
 
           <!-- Country -->
@@ -43,7 +43,7 @@
 
       <!-- ===== SEZIONE: IL PRODOTTO ===== -->
       <div>
-        <h2 class="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3" i18n="@@submit.section.product">🫙 Il Prodotto</h2>
+        <h2 class="text-xs font-semibold text-gray-600 uppercase tracking-widest mb-3" i18n="@@submit.section.product">🫙 Il Prodotto</h2>
         <div class="grid grid-cols-2 gap-4">
 
           <!-- Price in local currency -->
@@ -54,7 +54,7 @@
                 (input)="onPriceOrWeightChange()"
                 class="w-full pl-4 pr-20 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-sm">
               <div
-                class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs font-semibold bg-gray-100 px-2 py-0.5 rounded">
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-600 text-xs font-semibold bg-gray-100 px-2 py-0.5 rounded">
                 {{ currencyCode || currencyLabel || currencyFallback }}
               </div>
             </div>
@@ -69,7 +69,7 @@
                 class="w-full pl-4 pr-12 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-sm">
               <div class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs font-semibold">g</div>
             </div>
-            <p class="text-xs text-gray-400 mt-1" i18n="@@submit.form.weightHint">Scrivi la grammatura esatta che vedi sul vasetto</p>
+            <p class="text-xs text-gray-600 mt-1" i18n="@@submit.form.weightHint">Scrivi la grammatura esatta che vedi sul vasetto</p>
           </div>
 
         </div>
@@ -105,15 +105,20 @@
 
       <!-- No country selected hint -->
       <div *ngIf="!exchangeRate && form.value.country === ''"
-        class="bg-gray-50 border border-dashed border-gray-300 rounded-xl p-4 text-center text-sm text-gray-400" i18n="@@submit.selectCountryHint">
+        class="bg-gray-50 border border-dashed border-gray-300 rounded-xl p-4 text-center text-sm text-gray-600" i18n="@@submit.selectCountryHint">
         👆 Seleziona prima il paese per vedere la valuta e il tasso di cambio
       </div>
 
       <!-- ===== SEZIONE: TU ===== -->
       <div>
-        <h2 class="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3" i18n="@@submit.section.who">👤 Chi sei?</h2>
-        <input type="text" formControlName="userName" aria-label="Chi sei?" i18n-aria-label="@@submit.form.userNameAria" placeholder="es. Mario Rossi, @tuonick — lascia vuoto per 'Community'" i18n-placeholder="@@submit.form.userNamePlaceholder"
+        <h2 class="text-xs font-semibold text-gray-600 uppercase tracking-widest mb-3" i18n="@@submit.section.who">👤 Chi sei?</h2>
+        <input id="submit-username" type="text" formControlName="userName" aria-label="Chi sei?" i18n-aria-label="@@submit.form.userNameAria"
+          [attr.maxlength]="usernameMaxLength" autocomplete="nickname" list="submit-username-suggestions" aria-describedby="submit-username-hint" placeholder="es. Mario Rossi, @tuonick — lascia vuoto per 'Community'" i18n-placeholder="@@submit.form.userNamePlaceholder"
           class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-sm">
+        <datalist id="submit-username-suggestions">
+          @for (name of usernameSuggestions; track name) {<option [value]="name"></option>}
+        </datalist>
+        <p id="submit-username-hint" class="text-xs text-gray-600 mt-1" i18n="@@submit.form.userNameHint">Usa sempre lo stesso username, così le tue rilevazioni vengono conteggiate correttamente in classifica.</p>
       </div>
 
       <!-- ===== NUTELLA INDEX PREVIEW ===== -->
@@ -171,6 +176,8 @@
           <p class="text-xs text-gray-500 mt-1 leading-relaxed" i18n="@@submit.gdpr.text">
             I dati che invii (prezzo, città, paese) vengono raccolti esclusivamente per scopi statistici e di ricerca
             nell'ambito del progetto Nutella Index. Non vengono ceduti a terzi né utilizzati per finalità commerciali.
+            Se indichi uno username, dopo l'approvazione verrà mostrato pubblicamente nella classifica dei contributori,
+            insieme al numero di rilevazioni inviate.
             <strong>Selezionando questa casella acconsenti al trattamento dei dati.</strong>
           </p>
         </div>
@@ -188,10 +195,10 @@
           <p class="text-xs text-amber-700 mt-2 leading-relaxed" i18n="@@submit.note.text">
             Se hai una foto per supportare il tuo dato, inviala a <strong>@_luiggio_</strong> su
             <a href="https://www.instagram.com/luiggio" target="_blank" rel="noopener noreferrer"
-              class="text-amber-600 hover:text-amber-800 underline font-semibold">Instagram</a>
+              class="text-amber-800 hover:text-amber-900 underline font-semibold">Instagram</a>
             o
             <a href="https://www.tiktok.com/@luiggio" target="_blank" rel="noopener noreferrer"
-              class="text-amber-600 hover:text-amber-800 underline font-semibold">TikTok</a>
+              class="text-amber-800 hover:text-amber-900 underline font-semibold">TikTok</a>
           </p>
         </div>
       </div>

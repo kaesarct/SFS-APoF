@@ -16,6 +16,6 @@ describe('App', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('header p')?.textContent).toContain('Indice Nutella');
     const links = Array.from(compiled.querySelectorAll('header nav a')).map(a => a.getAttribute('href'));
-    expect(links).toEqual(expect.arrayContaining(['/', '/methodology', '/ppp-index', '/instant-calculator', '/submit-link']));
+    expect(links).toEqual(expect.arrayContaining(['/', '/methodology', '/ppp-index', '/instant-calculator', '/leaderboard', '/submit-link']));
   });
 });

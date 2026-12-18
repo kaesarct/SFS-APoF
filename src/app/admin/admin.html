@@ -111,10 +111,16 @@
     <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-100 mb-8">
       <div class="flex justify-between items-center mb-6">
         <h2 class="text-xl font-semibold text-gray-800">Rilevazioni</h2>
-        <button (click)="onRecalculateAll()" [disabled]="uploading || loadingRilevazioni"
-          class="text-sm bg-orange-100 hover:bg-orange-200 text-orange-800 font-medium py-2 px-4 rounded-md disabled:opacity-50 border border-orange-200 shadow-sm transition-colors">
-          Ricalcola in Firebase
-        </button>
+        <div class="flex gap-2">
+          <button (click)="onRefreshLeaderboard()" [disabled]="uploading"
+            class="text-sm bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium py-2 px-4 rounded-md disabled:opacity-50 border border-gray-300 shadow-sm transition-colors">
+            Aggiorna classifica
+          </button>
+          <button (click)="onRecalculateAll()" [disabled]="uploading || loadingRilevazioni"
+            class="text-sm bg-orange-100 hover:bg-orange-200 text-orange-800 font-medium py-2 px-4 rounded-md disabled:opacity-50 border border-orange-200 shadow-sm transition-colors">
+            Ricalcola in Firebase
+          </button>
+        </div>
       </div>
 
       <!-- Upload Excel -->

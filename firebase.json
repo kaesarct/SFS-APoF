@@ -64,7 +64,7 @@
         ]
       },
       {
-        "regex": "^(/en)?/(login|admin)$",
+        "regex": "^(/en)?/(login|admin|leaderboard)$",
         "headers": [
           {
             "key": "X-Robots-Tag",

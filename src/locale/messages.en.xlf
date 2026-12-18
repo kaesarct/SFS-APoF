@@ -51,8 +51,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="nav.languageSwitchLabel" datatype="html">
-        <source>Leggi questa pagina in inglese</source>
-        <target>Read this page in Italian</target>
+        <source>EN: leggi questa pagina in inglese</source>
+        <target>IT: read this page in Italian</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.html</context>
           <context context-type="linenumber">12,13</context>
@@ -1097,8 +1097,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="submit.gdpr.text" datatype="html">
-        <source> I dati che invii (prezzo, città, paese) vengono raccolti esclusivamente per scopi statistici e di ricerca nell&apos;ambito del progetto Nutella Index. Non vengono ceduti a terzi né utilizzati per finalità commerciali. <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Selezionando questa casella acconsenti al trattamento dei dati.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></source>
-        <target>The data you submit (price, city, country) is collected solely for statistical and research purposes within the Nutella Index project. It is not passed on to third parties or used for commercial purposes. <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>By ticking this box you consent to the processing of your data.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></target>
+        <source> I dati che invii (prezzo, città, paese) vengono raccolti esclusivamente per scopi statistici e di ricerca nell&apos;ambito del progetto Nutella Index. Non vengono ceduti a terzi né utilizzati per finalità commerciali. Se indichi uno username, dopo l&apos;approvazione verrà mostrato pubblicamente nella classifica dei contributori, insieme al numero di rilevazioni inviate. <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Selezionando questa casella acconsenti al trattamento dei dati.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></source>
+        <target>The data you submit (price, city, country) is collected solely for statistical and research purposes within the Nutella Index project. It is not passed on to third parties or used for commercial purposes. If you enter a username, once approved it will be shown publicly in the contributors leaderboard, together with the number of readings you submitted. <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>By ticking this box you consent to the processing of your data.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/link-submission/link-submission.html</context>
           <context context-type="linenumber">172,176</context>
@@ -1650,6 +1650,126 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/link-submission/link-submission.html</context>
           <context context-type="linenumber">115</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="nav.leaderboard" datatype="html">
+        <source>Classifica</source>
+        <target>Leaderboard</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.html</context>
+          <context context-type="linenumber">10,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="route.leaderboard.title" datatype="html">
+        <source>Classifica dei contributori · Indice Nutella</source>
+        <target>Contributors leaderboard · Nutella Index</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="route.leaderboard.description" datatype="html">
+        <source>Le persone che hanno inviato più rilevazioni del prezzo della Nutella, ordinate per numero di rilevazioni approvate.</source>
+        <target>The people who submitted the most Nutella price readings, ranked by number of approved readings.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">48</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="leaderboard.title" datatype="html">
+        <source>Classifica dei contributori</source>
+        <target>Contributors leaderboard</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/leaderboard/leaderboard.html</context>
+          <context context-type="linenumber">3,4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="leaderboard.subtitle" datatype="html">
+        <source> Chi ha inviato più rilevazioni approvate. Gli username scritti in modo diverso solo per maiuscole o spazi vengono contati insieme. </source>
+        <target> Who has submitted the most approved readings. Usernames that differ only in capitals or spaces are counted together. </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/leaderboard/leaderboard.html</context>
+          <context context-type="linenumber">5,8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="leaderboard.loading" datatype="html">
+        <source>Caricamento della classifica...</source>
+        <target>Loading the leaderboard...</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/leaderboard/leaderboard.html</context>
+          <context context-type="linenumber">10,12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="leaderboard.error" datatype="html">
+        <source>Non è stato possibile caricare la classifica.</source>
+        <target>The leaderboard could not be loaded.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/leaderboard/leaderboard.html</context>
+          <context context-type="linenumber">14,15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="leaderboard.retry" datatype="html">
+        <source>Riprova</source>
+        <target>Try again</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/leaderboard/leaderboard.html</context>
+          <context context-type="linenumber">15,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="leaderboard.empty" datatype="html">
+        <source>Non ci sono ancora rilevazioni firmate con uno username.</source>
+        <target>There are no readings signed with a username yet.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/leaderboard/leaderboard.html</context>
+          <context context-type="linenumber">20,21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="leaderboard.emptyCta" datatype="html">
+        <source>Invia la prima rilevazione</source>
+        <target>Submit the first reading</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/leaderboard/leaderboard.html</context>
+          <context context-type="linenumber">21,24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="leaderboard.caption" datatype="html">
+        <source>Username ordinati per numero di rilevazioni</source>
+        <target>Usernames ranked by number of readings</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/leaderboard/leaderboard.html</context>
+          <context context-type="linenumber">26,28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="leaderboard.col.rank" datatype="html">
+        <source>Posizione</source>
+        <target>Rank</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/leaderboard/leaderboard.html</context>
+          <context context-type="linenumber">29,30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="leaderboard.col.username" datatype="html">
+        <source>Username</source>
+        <target>Username</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/leaderboard/leaderboard.html</context>
+          <context context-type="linenumber">30,31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="leaderboard.col.count" datatype="html">
+        <source>Rilevazioni</source>
+        <target>Readings</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/leaderboard/leaderboard.html</context>
+          <context context-type="linenumber">31,33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="submit.form.userNameHint" datatype="html">
+        <source>Usa sempre lo stesso username, così le tue rilevazioni vengono conteggiate correttamente in classifica.</source>
+        <target>Always use the same username, so your readings are counted correctly in the leaderboard.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/link-submission/link-submission.html</context>
+          <context context-type="linenumber">121,124</context>
         </context-group>
       </trans-unit>
     </body>

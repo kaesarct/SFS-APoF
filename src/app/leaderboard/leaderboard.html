@@ -1,0 +1,47 @@
+<div class="max-w-2xl mx-auto animate-fade-in-up">
+  <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+    <h1 class="text-2xl font-bold text-gray-900 mb-2 text-center" i18n="@@leaderboard.title">Classifica dei contributori</h1>
+    <p class="text-sm text-gray-600 text-center mb-8" i18n="@@leaderboard.subtitle">
+      Chi ha inviato più rilevazioni approvate. Gli username scritti in modo diverso solo per maiuscole o spazi vengono contati insieme.
+    </p>
+
+    @switch (state()) {
+      @case ('loading') {
+        <p class="py-8 text-center text-sm text-gray-600" role="status" i18n="@@leaderboard.loading">Caricamento della classifica...</p>
+      }
+      @case ('error') {
+        <div class="p-4 bg-red-50 text-red-700 rounded-lg text-sm flex flex-col sm:flex-row items-center justify-between gap-3" role="alert">
+          <span i18n="@@leaderboard.error">Non è stato possibile caricare la classifica.</span>
+          <button type="button" (click)="load()" class="px-4 py-2 rounded-lg bg-red-700 hover:bg-red-800 text-white font-medium" i18n="@@leaderboard.retry">Riprova</button>
+        </div>
+      }
+      @case ('empty') {
+        <div class="py-8 text-center text-sm text-gray-600">
+          <p class="mb-4" i18n="@@leaderboard.empty">Non ci sono ancora rilevazioni firmate con uno username.</p>
+          <a routerLink="/submit-link" class="px-4 py-2 rounded-lg text-white font-medium" style="background-color: #2e150a;" i18n="@@leaderboard.emptyCta">Invia la prima rilevazione</a>
+        </div>
+      }
+      @case ('ready') {
+        <table class="w-full text-sm">
+          <caption class="sr-only" i18n="@@leaderboard.caption">Username ordinati per numero di rilevazioni</caption>
+          <thead>
+            <tr class="border-b border-gray-200 text-left text-gray-600">
+              <th scope="col" class="py-2 pr-4 w-16" i18n="@@leaderboard.col.rank">Posizione</th>
+              <th scope="col" class="py-2 pr-4" i18n="@@leaderboard.col.username">Username</th>
+              <th scope="col" class="py-2 text-right" i18n="@@leaderboard.col.count">Rilevazioni</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (entry of entries(); track entry.username) {
+              <tr class="border-b border-gray-100">
+                <td class="py-2 pr-4 font-semibold text-gray-900">{{ entry.rank }}</td>
+                <td class="py-2 pr-4 text-gray-900 break-all">{{ entry.username }}</td>
+                <td class="py-2 text-right font-semibold text-gray-900">{{ entry.count }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    }
+  </div>
+</div>
